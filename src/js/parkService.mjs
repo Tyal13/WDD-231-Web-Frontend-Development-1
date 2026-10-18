@@ -38,7 +38,7 @@ async function getJson(url) {
 }
 
 export async function getParkData() {
-    const parkData = await getJson('parks?parkCode=ciro');
+    const parkData = await getJson('parks?parkCode=zion');
     return parkData.data[0];
 }
 
@@ -48,4 +48,14 @@ export function getInfoLinks(data) {
         return item;
     });
     return withUpdatedImages;
+}
+
+export async function getParkAlerts(parkCode) {
+    const alertData = await getJson(`alerts?parkCode=${parkCode}`);
+    return alertData.data;
+}
+
+export async function getVisitorCenterData(parkCode) {
+    const centerData = await getJson(`visitorcenters?parkCode=${parkCode}`);
+    return centerData.data;
 }
