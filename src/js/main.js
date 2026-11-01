@@ -2,6 +2,7 @@ import '../css/style.css';
 import '../css/home.css';
 import { getParkData, getInfoLinks } from './parkService.mjs';
 import setHeaderFooter from './setHeaderFooter.mjs';
+import enableNavigation from './navigation.mjs';
 import { parkIntroTemplate, mediaCardTemplate } from './templates.mjs';
 
 function setParkIntro(data) {
@@ -23,4 +24,5 @@ async function init() {
     setParkInfoLinks(links);
 }
 
+enableNavigation();
 init();
